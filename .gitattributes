@@ -1,0 +1,12 @@
+# ============================================================
+# GitHub Linguist 语言统计对照实验 —— .xt 扩展名探针
+# 规则按目录分组，背景与预期见 README.md
+# ============================================================
+
+# A. baseline/      已知语言基准（Rust 源文件），不做任何 override
+# B. plain-xt/      未知扩展名 .xt，不做任何 override
+# C. remap-known/   .xt 强制映射到 Linguist 已知语言：Rust
+remap-known/*.xt linguist-language=Rust
+
+# D. remap-unknown/ .xt 映射到 Linguist 不认识的虚构语言名：XT
+remap-unknown/*.xt linguist-language=XT

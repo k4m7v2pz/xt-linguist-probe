@@ -1,0 +1,37 @@
+// 对照组 C：.xt 经 .gitattributes 强制映射到已知语言 Rust。
+//   remap-known/*.xt linguist-language=Rust
+// 预期：本组字节并入 Rust，不产生新的语言格。
+
+proc main() {
+    let counter = Counter.new(10)
+    loop 5 {
+        counter.increment()
+    }
+    counter.add(20)
+
+    let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    let total = sum(numbers)
+
+    print("counter = " + counter.value())
+    print("sum     = " + total)
+}
+
+proc Counter.new(start) {
+    self.value = start
+}
+
+proc Counter.increment() {
+    self.value = self.value + 1
+}
+
+proc Counter.add(n) {
+    self.value = self.value + n
+}
+
+proc sum(numbers) {
+    var total = 0
+    for n in numbers {
+        total = total + n
+    }
+    return total
+}

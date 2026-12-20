@@ -1,0 +1,38 @@
+// 对照组 D：.xt 经 .gitattributes 映射到虚构语言名 XT。
+//   remap-unknown/*.xt linguist-language=XT
+// 预期：语言名不被 Linguist 认识；多半落 Other，
+// 注意观察网页语言栏是原样显示 "XT"，还是只归入 Other。
+
+proc main() {
+    let counter = Counter.new(10)
+    loop 5 {
+        counter.increment()
+    }
+    counter.add(20)
+
+    let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    let total = sum(numbers)
+
+    print("counter = " + counter.value())
+    print("sum     = " + total)
+}
+
+proc Counter.new(start) {
+    self.value = start
+}
+
+proc Counter.increment() {
+    self.value = self.value + 1
+}
+
+proc Counter.add(n) {
+    self.value = self.value + n
+}
+
+proc sum(numbers) {
+    var total = 0
+    for n in numbers {
+        total = total + n
+    }
+    return total
+}

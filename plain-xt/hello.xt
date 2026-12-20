@@ -1,0 +1,36 @@
+// 对照组 B：未知扩展名 .xt，.gitattributes 里不做任何 override。
+// 预期：Linguist 不认识该扩展名，文件多半并入 Other，不单独成格。
+
+proc main() {
+    let counter = Counter.new(10)
+    loop 5 {
+        counter.increment()
+    }
+    counter.add(20)
+
+    let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    let total = sum(numbers)
+
+    print("counter = " + counter.value())
+    print("sum     = " + total)
+}
+
+proc Counter.new(start) {
+    self.value = start
+}
+
+proc Counter.increment() {
+    self.value = self.value + 1
+}
+
+proc Counter.add(n) {
+    self.value = self.value + n
+}
+
+proc sum(numbers) {
+    var total = 0
+    for n in numbers {
+        total = total + n
+    }
+    return total
+}
