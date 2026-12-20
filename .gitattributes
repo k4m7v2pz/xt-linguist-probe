@@ -10,3 +10,7 @@ remap-known/*.xt linguist-language=Rust
 
 # D. remap-unknown/ .xt 映射到 Linguist 不认识的虚构语言名：XT
 remap-unknown/*.xt linguist-language=XT
+
+# E. epl/ 易语言探针（.e / .ec），不做任何 override，交给 Linguist 自由识别。
+# 注意：真实易语言源码是二进制格式；这里是纯文本伪代码，只探测扩展名归类。
+
